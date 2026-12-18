@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — Sample{% endblock %}
+
+{% block content %}
+    <main class="app">
+        <div class="workspace">
+            {% include "partials/explorer.html" %}
+            <section class="editor" aria-labelledby="missing-note-title">
+                <header class="col-head tabbar"><div class="tab is-idle"><span>Missing note</span></div></header>
+                <div class="empty-editor">
+                    <div class="empty-copy">
+                        <p class="eyebrow">ERROR 404</p>
+                        <h1 id="missing-note-title">That note isn’t here.</h1>
+                        <p>It may have been moved, renamed, or deleted from this workspace.</p>
+                        <a class="text-button return-link" href="{{ url_for('home') }}">Return to notes</a>
+                    </div>
+                </div>
+            </section>
+            {% include "partials/backlinks.html" %}
+        </div>
+        <footer class="statusbar"><span>Local Markdown workspace</span></footer>
+    </main>
+{% endblock %}

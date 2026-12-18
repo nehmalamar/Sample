@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Sample — Your notes{% endblock %}
+
+{% block content %}
+    <main class="app">
+        <div class="workspace">
+            {% include "partials/explorer.html" %}
+
+            <section class="editor" aria-labelledby="empty-state-title">
+                <header class="col-head tabbar">
+                    <div class="tab is-idle"><span>No note is open</span></div>
+                </header>
+                <div class="empty-editor">
+                    <div class="empty-copy">
+                        <p class="eyebrow">SAMPLE</p>
+                        <h1 id="empty-state-title">No note is open</h1>
+                        {% if query %}
+                            <p>{{ notes|length }} matching note{% if notes|length != 1 %}s{% endif %}. Refine your search or open a result from the explorer.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+
+            {% include "partials/backlinks.html" %}
+        </div>
+        <footer class="statusbar"><span>Local Markdown workspace</span><span class="status-end">{{ notes|length }} notes</span></footer>
+    </main>
+{% endblock %}

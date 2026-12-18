@@ -1,0 +1,26 @@
+{% from "partials/icons.html" import file %}
+<aside class="sidebar backlinks" aria-labelledby="backlinks-title">
+    <div class="col-head">
+        <h2 id="backlinks-title">Backlinks</h2>
+        {% if backlinks is defined %}
+            <span class="count">{{ backlinks|length }}</span>
+        {% endif %}
+    </div>
+    <div class="sidebar-scroll">
+        {% if backlinks is defined %}
+            <p class="pane-note">Notes that link to <strong>{{ title }}</strong></p>
+            <nav class="backlink-list" aria-label="Backlinks to {{ title }}">
+                {% for backlink in backlinks %}
+                    <a class="backlink" href="{{ url_for('open_note', title=backlink) }}">
+                        {{ file() }}
+                        <span>{{ backlink }}</span>
+                    </a>
+                {% else %}
+                    <p class="empty-hint">No notes link here yet.</p>
+                {% endfor %}
+            </nav>
+        {% else %}
+            <p class="pane-note">Open a note to see which other notes link to it.</p>
+        {% endif %}
+    </div>
+</aside>

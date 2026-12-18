@@ -1,0 +1,44 @@
+{% from "partials/icons.html" import file, search, plus, close %}
+{% set active_note = active|default('') %}
+{% set search_query = query|default('', true) %}
+<aside class="sidebar explorer" aria-label="File explorer">
+    <div class="col-head">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="Sample home">
+            <span>Sample</span>
+        </a>
+    </div>
+    <div class="sidebar-tools">
+        <form class="search-form" action="{{ url_for('home') }}" method="GET">
+            <label class="sr-only" for="search-notes">Search notes</label>
+            <span class="field-icon">{{ search() }}</span>
+            <input id="search-notes" type="search" name="q" placeholder="Search" value="{{ search_query }}" autocomplete="off">
+            {% if search_query %}
+                <a class="clear-search" href="{{ url_for('home') }}" aria-label="Clear search">{{ close() }}</a>
+            {% endif %}
+        </form>
+        <div class="section-head">
+            <span>{% if search_query %}Results{% else %}Files{% endif %}</span>
+            <span class="count">{{ notes|length }}</span>
+        </div>
+        <form class="new-note-form" action="{{ url_for('create_note') }}" method="POST">
+            <label class="sr-only" for="new-note-title">New note title</label>
+            <input id="new-note-title" type="text" name="title" placeholder="New note" required autocomplete="off">
+            <button class="icon-button" type="submit" aria-label="Create note" title="Create note">{{ plus() }}</button>
+        </form>
+    </div>
+    <nav class="note-list" aria-label="Notes">
+        {% for note in notes %}
+            <div class="note-row{% if note == active_note %} is-active{% endif %}">
+                <a class="note-link" href="{{ url_for('open_note', title=note) }}" title="{{ note }}"{% if note == active_note %} aria-current="page"{% endif %}>
+                    {{ file() }}
+                    <span class="note-name">{{ note }}</span>
+                </a>
+                <form action="{{ url_for('delete_note', title=note) }}" method="POST" onsubmit="return confirm('Delete ' + {{ note|tojson }} + '?');">
+                    <button class="delete-button" type="submit" aria-label="Delete {{ note }}" title="Delete {{ note }}">{{ close() }}</button>
+                </form>
+            </div>
+        {% else %}
+            <p class="empty-hint">{% if search_query %}No matching notes.{% else %}No notes yet.{% endif %}</p>
+        {% endfor %}
+    </nav>
+</aside>

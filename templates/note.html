@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import file %}
+
+{% block title %}{{ title }} — Sample{% endblock %}
+
+{% block content %}
+    <main class="app">
+        <div class="workspace">
+            {% with active=title %}
+                {% include "partials/explorer.html" %}
+            {% endwith %}
+
+            <section class="editor" aria-labelledby="note-title">
+                <header class="col-head tabbar">
+                    <div class="tab is-active">{{ file() }}<span>{{ title }}.md</span></div>
+                    <div class="tab-actions">
+                        <button class="text-button primary" type="submit" form="editor-form">Save</button>
+                    </div>
+                </header>
+                <div class="note-heading"><h1 id="note-title">{{ title }}</h1></div>
+
+                <div class="editor-split">
+                    <section class="editor-pane" aria-labelledby="editor-label">
+                        <div class="split-label" id="editor-label">Editor</div>
+                        <form method="POST" class="editor-form" id="editor-form">
+                            <label class="sr-only" for="note-content">Markdown content for {{ title }}</label>
+                            <textarea id="note-content" name="content" spellcheck="true" placeholder="Start writing your note...">{{ content }}</textarea>
+                        </form>
+                    </section>
+
+                    <section class="preview-pane" aria-labelledby="preview-label">
+                        <div class="split-label" id="preview-label">Preview</div>
+                        <div class="preview-scroll">
+                            <article class="markdown">
+                                {% if rendered_content %}
+                                    {{ rendered_content | safe }}
+                                {% else %}
+                                    <p class="preview-placeholder">Your rendered note will appear here.</p>
+                                {% endif %}
+                            </article>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            {% include "partials/backlinks.html" %}
+        </div>
+        <footer class="statusbar"><span>Markdown</span><span id="editor-stats" class="status-end"></span><span>Ctrl + S to save</span></footer>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='editor.js') }}" defer></script>
+{% endblock %}
