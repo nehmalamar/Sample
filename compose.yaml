@@ -1,8 +1,0 @@
-services:
-  sample:
-    build: .
-    container_name: sample-notes
-    ports:
-      - "5000:5000"
-    volumes:
-      - ./notes:/app/notes
